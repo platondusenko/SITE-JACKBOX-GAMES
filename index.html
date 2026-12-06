@@ -2,38 +2,124 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Мій сайт про Джекбокс</title>
+    <title>Jackbox Hub | Platon Team</title>
     <link rel="stylesheet" href="index.css">
-    <link rel="icon" type="image/x-icon" href="/src/Jackbox-logo.png">
+    <link rel="icon" type="image/x-icon" href="src/Jackbox-logo.png">
 </head>
 <body>
 
-    <div class="header">
-        <h1>Сайт про ігри Jackbox Party Pack</h1>
-        <p>Тут можна почитати про паки і скачати їх</p>
-    </div>
+    <!-- Верхняя панель навигации как на KubxT -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <img src="src/Jackbox-logo.png" alt="Logo" class="nav-logo">
+            <span>Platon<strong>Box</strong></span>
+        </div>
 
-    <div class="cart-box">
-        <h3>🛒 Твій Кошик ігор</h3>
-        <ul id="cart-items">
-            <li class="empty-cart">Кошик поки що порожній</li>
-        </ul>
-    </div>
+        <div class="nav-links">
+            <a href="#projects">Проєкти</a>
+            <a href="about.html">Про гру</a>
+            <a href="catalog.html">Магазин ігор</a>
+            <a href="forme.html">Про мене</a>
+        </div>
 
-    <div class="menu">
-        <a href="about.html" target="_blank">Що це за гра</a>
-        <a href="catalog.html" target="_blank">Магазин ігор</a>
-        <a href="forme.html" target="_blank">Про мене</a>
-    </div>
+        <div class="nav-controls">
+            <button id="theme-btn" class="icon-btn" onclick="cycleAccentColor()" title="Змінити акцент">
+                🎨 <span id="theme-name">Блакитний</span>
+            </button>
+            <button id="mode-btn" class="icon-btn" onclick="toggleLightDarkMode()" title="Темна / Світла тема">
+                🌙
+            </button>
+        </div>
+    </nav>
 
-    <div class="content" style="text-align: center;">
-        <h2>Вітаємо на головній сторінці! 👋</h2>
-        <p>Користуйся меню вище, щоб переходити на спеціальні сайти з описом гри, повним магазином усіх 11 паків та інформацією про автора Платона.</p>
-    </div>
+    <!-- Первый экран (Hero-секция со стрелкой вниз) -->
+    <header class="hero-section">
+        <div class="hero-badge">INDEPENDENT GAME HUB</div>
+        <h1 class="hero-title">Jackbox <span>Party Hub</span></h1>
+        <p class="hero-subtitle">
+            Незалежний ігровий портал про серію <strong>Jackbox Party Pack</strong>. Огляди всіх 11 паків, зручний кошик та швидкий перехід до завантаження.
+        </p>
 
-    <div class="footer">
-        <p>Сайт зробив Платон</p>
-    </div>
+        <div class="hero-buttons">
+            <a href="catalog.html" class="primary-btn">Відкрити каталог (11 паків)</a>
+            <a href="about.html" class="secondary-btn">Як грати з телефону?</a>
+        </div>
+
+        <a href="#projects" class="scroll-down">↓</a>
+    </header>
+
+    <!-- Секция "Наши проекты / Главный флагман" -->
+    <section id="projects" class="section-block">
+        <div class="section-heading">
+            <h2>Головний флагман</h2>
+            <p>Те, у що ми граємо прямо зараз</p>
+        </div>
+
+        <div class="flagship-card">
+            <div class="flagship-cover">
+                <img src="src/jackbox 11 (4).jpg" alt="The Jackbox Party Pack">
+            </div>
+            <div class="flagship-info">
+                <span class="flagship-tag">ХІТ ДЛЯ ВЕЧІРОК</span>
+                <h3>The Jackbox Party Pack (1 – 11)</h3>
+                <p>Збірник шалених вечіркових ігор, у які можна грати з друзями просто через браузер на смартфоні. Жодних геймпадів — лише один екран і ваша фантазія!</p>
+                <div class="flagship-actions">
+                    <a href="catalog.html" class="primary-btn">Перейти до магазину паків</a>
+                    <a href="about.html" class="secondary-btn">Детальніше про правила</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Твой интерактивный кошик -->
+    <section class="section-block">
+        <div class="cart-box">
+            <div class="cart-header">
+                <h3>🛒 Твій Кошик ігор</h3>
+                <span class="cart-hint">ЗБЕРІГАЄТЬСЯ АВТОМАТИЧНО</span>
+            </div>
+            <ul id="cart-items">
+                <li class="empty-cart">Кошик поки що порожній — обери ігри в каталозі</li>
+            </ul>
+            <a href="checkout.html" id="checkout-btn" class="primary-btn" style="margin-top: 15px; display: inline-block;">
+                Перейти до оформлення замовлення →
+            </a>
+        </div>
+    </section>
+
+    <!-- Секция "Моды и творчество" (как на KubxT) -->
+    <section class="section-block">
+        <div class="section-heading">
+            <h2>Моди, русифікатори та творчість</h2>
+            <p>Корисні доповнення для комфортної гри з друзями</p>
+        </div>
+
+        <div class="mods-grid">
+            <div class="mod-card">
+                <div class="mod-icon">🇺🇦</div>
+                <h4>Локалізація та переклади</h4>
+                <p>Добірка найкращих фанатських перекладів та озвучок для різних частин Jackbox Party Pack.</p>
+            </div>
+            <div class="mod-card">
+                <div class="mod-icon">🎨</div>
+                <h4>Свої питання в Quiplash</h4>
+                <p>Можливість створювати власні епізоди з жартами про друзів та однокласників прямо в грі.</p>
+            </div>
+            <div class="mod-card">
+                <div class="mod-icon">🚀</div>
+                <h4>Оновлення проєкту</h4>
+                <p>Тут скоро з'являться нові мініігри та фішки від автора сайту Платона. Слідкуйте за оновленнями!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="footer-content">
+            <span><strong>PlatonBox</strong> • Сайт зробив Платон</span>
+            <span>2026 • Фінальний проєкт Logika</span>
+        </div>
+    </footer>
 
     <script src="catalog.js"></script>
 </body>

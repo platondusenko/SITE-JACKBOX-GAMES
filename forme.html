@@ -1,21 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Про мене</title>
-    <link rel="stylesheet" href="about.css">
-    <link rel="icon" type="image/x-icon" href="/src/Jackbox-logo.png">
+    <title>Про мене | PlatonBox</title>
+    <link rel="stylesheet" href="forme.css">
+    <link rel="icon" type="image/x-icon" href="src/Jackbox-logo.png">
 </head>
 <body>
-    <div class="header">
-        <h1>Все про мене</h1>
-    </div>
-    <p>Усім привіт! 👋 Мене звати Платон, мені 13 років, і я з України 🇺🇦. Кажуть, я завжди веселий 😂 — мабуть, тому в мене так багато класних друзів. Хоч я і єдина дитина в сім'ї (не рахуючи двоюрідної сестрички 👧), вдома мені ніколи не буває сумно, адже зі мною живуть аж три коти 🐾 та два собаки 🦴!
-Я навчався програмуванню в Logika 💻, і перед вами мій фінальний проєкт 🏆. Сподіваюся, ви оціните мої старання. Дякую за перегляд і чудового дня! 🌟</p>
-    <div class="menu">
-        <a href="index.html">⬅️ На головну сторінку</a>
-        <a href="about.html" target="_blank">Що це за гра</a>
-        <a href="catalog.html" target="_blank">Магазин ігор</a>
-        <a href="forme.html" target="_blank">Про мене</a>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <img src="src/Jackbox-logo.png" alt="Logo" class="nav-logo">
+            <span>Platon<strong>Box</strong></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Головна</a>
+            <a href="about.html">Про гру</a>
+            <a href="catalog.html">Магазин ігор</a>
+            <a href="forme.html" class="active">Про мене</a>
+        </div>
+
+        <div class="nav-controls">
+            <button id="theme-btn" class="icon-btn" onclick="cycleAccentColor()" title="Змінити акцент">
+                🎨 <span id="theme-name">Блакитний</span>
+            </button>
+            <button id="mode-btn" class="icon-btn" onclick="toggleLightDarkMode()" title="Темна / Світла тема">
+                🌙
+            </button>
+        </div>
+    </nav>
+
+    <header class="page-hero">
+        <div class="hero-badge">AUTHOR PROFILE</div>
+        <h1>Привіт! Мене звати <span>Платон</span> 👋</h1>
+        <p>Творець порталу PlatonBox, геймер та випускник курсу веб-розробки</p>
+    </header>
+
+    <main class="container">
+        <section class="profile-card">
+            <div class="section-header">
+                <h2>Трохи історії про мене 👨‍💻</h2>
+                <span class="section-tag">BIO_2026</span>
+            </div>
+            <p>Усім привіт! 👋 Мене звати Платон, мені 13 років, і я з України 🇺🇦. Кажуть, я завжди веселий 😂 — мабуть, тому в мене так багато класних друзів.</p>
+            <p>Хоч я і єдина дитина в сім'ї (не рахуючи двоюрідної сестрички 👧), вдома мені ніколи не буває сумно, адже зі мною живуть аж три коти 🐾 та два собаки 🦴!</p>
+            <p>Я навчався програмуванню в <strong>Logika</strong> 💻, і перед вами мій фінальний проєкт 🏆. Сподіваюся, ви оціните мої старання. Дякую за перегляд і чудового дня! 🌟</p>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🇺🇦</div>
+                <div class="stat-value">13 років</div>
+                <div class="stat-label">З України, завжди на позитиві</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🐾</div>
+                <div class="stat-value">3 коти + 2 собаки</div>
+                <div class="stat-label">Велика домашня команда</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-value">Logika Final</div>
+                <div class="stat-label">Випускний веб-проєкт</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <span><strong>PlatonBox</strong> • Сайт зробив Платон</span>
+            <span>2026 • Фінальний проєкт Logika</span>
+        </div>
+    </footer>
+
+    <script src="catalog.js"></script>
 </body>
 </html>

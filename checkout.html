@@ -1,38 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Оформлення замовлення</title>
+    <title>Оформлення замовлення | PlatonBox</title>
     <link rel="stylesheet" href="checkout.css">
-    <link rel="icon" type="image/x-icon" href="/src/Jackbox-logo.png">
+    <link rel="icon" type="image/x-icon" href="src/Jackbox-logo.png">
 </head>
 <body>
-    <div class="header">
-        <h1>Оформлення замовлення</h1>
-        <div>
-        <div class="buying-form">
-        <input type="text" id="name" placeholder="Введіть ваше ім'я">
-        <input type="text" id="email" placeholder="Введіть вашу електронну адресу">
-        <input type="text" id="address" placeholder="Kарту" pattern="[0-9]{16}" title="Введіть 16-значний номер картки">
-        <input type="text" id="address" placeholder="Термін дії" pattern="(0[1-9]|1[0-2])\/[0-9]{2}" title="Введіть термін дії у форматі MM/YY">
-        <input type="text" id="address" placeholder="CVV" pattern="[0-9]{3}" title="Введіть 3-значний CVV код">
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <img src="src/Jackbox-logo.png" alt="Logo" class="nav-logo">
+            <span>Platon<strong>Box</strong></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Головна</a>
+            <a href="about.html">Про гру</a>
+            <a href="catalog.html">Магазин ігор</a>
+            <a href="forme.html">Про мене</a>
         </div>
-        <button id="submit-order">Підтвердити замовлення</button>
-    </div>
-    <div class="menu">
-        <a href="index.html">⬅️ На головну сторінку</a>
-        <a href="about.html" target="_blank">Що це за гра</a>
-        <a href="catalog.html" target="_blank">Магазин ігор</a>
-        <a href="адреса_сайту_про_мене.html" target="_blank">Про мене</a>
-    </div>
 
-    <div class="footer">
-        <p>Сайт зробив Платон</p>
-    </div>
-    
+        <div class="nav-controls">
+            <button id="theme-btn" class="icon-btn" onclick="cycleAccentColor()" title="Змінити акцент">
+                🎨 <span id="theme-name">Блакитний</span>
+            </button>
+            <button id="mode-btn" class="icon-btn" onclick="toggleLightDarkMode()" title="Темна / Світла тема">
+                🌙
+            </button>
+        </div>
+    </nav>
+
+    <header class="page-hero">
+        <div class="hero-badge">CHECKOUT TERMINAL</div>
+        <h1>Оформлення <span>замовлення</span> 💳</h1>
+        <p>Перевір обрані ігри та заповни дані для отримання ключів</p>
+    </header>
+
+    <main class="container">
+        <section class="cart-box">
+            <div class="cart-header">
+                <h3>🛒 Твій Кошик ігор (0)</h3>
+                <a href="catalog.html" class="back-link">+ Додати ще ігри</a>
+            </div>
+            <ul id="cart-items">
+                <li class="empty-cart">Кошик поки що порожній</li>
+            </ul>
+        </section>
+
+        <form class="buying-form" onsubmit="event.preventDefault(); alert('Дякуємо за замовлення! Твої паки Jackbox скоро будуть на пошті 🚀'); localStorage.removeItem('jackbox_cart'); window.location.href='index.html';">
+            <h2>Платіжні дані</h2>
+            
+            <label>Ваше ім'я</label>
+            <input type="text" placeholder="Введіть ваше ім'я" required>
+
+            <label>Електронна пошта</label>
+            <input type="email" placeholder="Введіть вашу електронну адресу" required>
+
+            <label>Номер картки</label>
+            <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" required>
+
+            <div class="card-row">
+                <div class="card-col">
+                    <label>Термін дії</label>
+                    <input type="text" placeholder="ММ/РР" maxlength="5" required>
+                </div>
+                <div class="card-col">
+                    <label>CVV-код</label>
+                    <input type="password" placeholder="•••" maxlength="3" required>
+                </div>
+            </div>
+
+            <button type="submit" id="submit-order">Підтвердити замовлення 🚀</button>
+        </form>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <span><strong>PlatonBox</strong> • Сайт зробив Платон</span>
+            <span>2026 • Фінальний проєкт Logika</span>
+        </div>
+    </footer>
+
     <script src="catalog.js"></script>
-</body>
-</html>
-
 </body>
 </html>
